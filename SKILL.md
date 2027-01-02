@@ -1,15 +1,15 @@
 ---
 name: fleet-telematics-playbook
 description: >-
-  Build a free Fleet Telematics module on Semantius. Use for requests to build
-  a Fleet Telematics, vehicle tracking, driver behavior or trip history
-  system, in any wording. Typical entities: Telematics Devices, Vehicle
-  Positions, Vehicles, Trips, Drivers, Vehicle Assignments, Safety Events,
-  Geofence Visits, Geofences, Vehicle Groups, Maintenance Schedules, Meter
-  Readings, Service Records, Vehicle Faults, Inspection Defects, Vehicle
-  Inspections, Fuel Purchases, Vendors, Video Clips. Agent-first system of
-  record: entities, relationships, roles, permissions, rules and business
-  logic, from a data model driven by metadata.
+  Build a free Fleet Telematics module on Semantius. Also use for requests to
+  build vehicle tracking, driver behavior or trip history systems, in any
+  wording. Typical entities: Telematics Devices, Vehicle Positions, Vehicles,
+  Trips, Drivers, Vehicle Assignments, Safety Events, Geofence Visits,
+  Geofences, Vehicle Groups, Maintenance Schedules, Meter Readings, Service
+  Records, Vehicle Faults, Inspection Defects, Vehicle Inspections, Fuel
+  Purchases, Vendors, Video Clips. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # Fleet Telematics Playbook
@@ -29,42 +29,65 @@ against the user's instance.
 
 **Core:**
 
-- Vehicle tracking. Entities: Telematics Devices, Vehicle Positions,
+- Vehicle tracking. Keep each vehicle with its tracking device and see where
+  it is and has been. Entities: Telematics Devices, Vehicle Positions,
   Vehicles. Enums: Device Type, Vehicle Type.
-- Trip history. Entities: Trips. Enums: Trip Purpose.
-- Driver assignments. Entities: Drivers, Vehicle Assignments, Vehicles.
-- Safety events. Entities: Safety Events, Drivers, Vehicles. Enums: Safety
+- Trip history. Review each trip with start, end, distance and driving time.
+  Entities: Trips. Enums: Trip Purpose.
+- Driver assignments. Record which driver had which vehicle, from when to
+  when. Entities: Drivers, Vehicle Assignments, Vehicles.
+- Safety events. Record speeding, harsh braking and other risky driving and
+  review each event. Entities: Safety Events, Drivers, Vehicles. Enums: Safety
   Event Type.
 
 **Common:**
 
-- Geofences. Entities: Geofence Visits, Geofences, Vehicle Positions,
-  Vehicles. Enums: Geofence Type.
-- Vehicle groups. Entities: Vehicle Groups, Vehicles.
-- Preventive maintenance. Entities: Maintenance Schedules, Meter Readings,
-  Service Records, Vehicles. Enums: Service Type.
-- Engine fault monitoring. Entities: Vehicle Faults, Vehicles.
-- Vehicle inspections. Entities: Inspection Defects, Vehicle Inspections,
-  Drivers, Vehicles. Enums: Inspection Type.
-- Fuel purchases. Entities: Fuel Purchases, Vehicles. Enums: Fuel Type.
-- Service history. Entities: Service Records, Vendors. Enums: Service Type.
-- Dash cam video. Entities: Telematics Devices, Video Clips, Safety Events,
+- Geofences. Mark places on the map and record when vehicles arrive and
+  leave. Entities: Geofence Visits, Geofences, Vehicle Positions, Vehicles.
+  Enums: Geofence Type.
+- Vehicle groups. Sort vehicles by branch, team or use, so that each manager
+  works with the right ones. Entities: Vehicle Groups, Vehicles.
+- Preventive maintenance. Plan service by miles, engine hours or date and
+  see what is due. Entities: Maintenance Schedules, Meter Readings, Service
+  Records, Vehicles. Enums: Service Type.
+- Engine fault monitoring. Collect the fault codes a vehicle reports and
+  decide what to do about each. Entities: Vehicle Faults, Vehicles.
+- Vehicle inspections. Drivers record vehicle inspections and defects, and
+  the repair of each defect is confirmed. Entities: Inspection Defects,
+  Vehicle Inspections, Drivers, Vehicles. Enums: Inspection Type.
+- Fuel purchases. Record each fuel purchase with vehicle, gallons and price.
+  Entities: Fuel Purchases, Vehicles. Enums: Fuel Type.
+- Service history. Record the service and repairs done on each vehicle, with
+  date, mileage and cost. Entities: Service Records, Vendors. Enums: Service
+  Type.
+- Dash cam video. Keep the cameras in the vehicles and the video clips saved
+  from them. Entities: Telematics Devices, Video Clips, Safety Events,
   Vehicles. Enums: Safety Event Type.
 
 **Also available:**
 
-- Accident register. Entities: Accidents, Drivers, Vehicles.
-- Idling control. Entities: Idling Events, Vehicles.
-- Driver coaching. Entities: Coaching Sessions, Drivers, Safety Events.
+- Accident register. Record accidents with driver, vehicle, place, injuries
+  and damage. Entities: Accidents, Drivers, Vehicles.
+- Idling control. Record when a vehicle stands with its engine running, and
+  for how long. Entities: Idling Events, Vehicles.
+- Driver coaching. Plan and record talks with drivers about their driving
+  and what was agreed. Entities: Coaching Sessions, Drivers, Safety Events.
   Enums: Safety Event Type.
-- Trailer and equipment tracking. Entities: Assets, Telematics Devices,
-  Vehicle Positions. Enums: Asset Type, Device Type.
-- Departments and home yards. Entities: Departments, Locations.
-- Inspection checklists. Entities: Checklist Items, Inspection Checklists,
+- Trailer and equipment tracking. Track trailers, generators and other
+  equipment without a driver. Entities: Assets, Telematics Devices, Vehicle
+  Positions. Enums: Asset Type, Device Type.
+- Departments and home yards. Say which department uses a vehicle and at
+  which company site it is kept. Entities: Departments, Locations.
+- Inspection checklists. Set up what is checked on each kind of vehicle,
+  once for everyone. Entities: Checklist Items, Inspection Checklists,
   Inspection Defects, Vehicle Inspections. Enums: Inspection Type, Vehicle
   Type.
-- Route planning. Entities: Route Stops, Routes, Drivers, Vehicles.
-- Vehicle renewals. Entities: Vehicle Renewals. Enums: Renewal Type.
+- Route planning. Plan routes with stops for a driver and vehicle and
+  compare them with what happened. Entities: Route Stops, Routes, Drivers,
+  Vehicles.
+- Vehicle renewals. Keep registrations, insurance cards and permits of each
+  vehicle with their expiration dates. Entities: Vehicle Renewals. Enums:
+  Renewal Type.
 
 **On request:**
 
@@ -300,15 +323,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
